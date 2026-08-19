@@ -49,4 +49,24 @@ class Bank {
         }
         return res;
     }
+
+    boolean deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            return true;
+        }
+        return false;
+    }
+
+    boolean withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance = balance - amount;
+            return true;
+        }
+        return false;
+    }
+
+    double checkBalance() {
+        return balance;
+    }
 }
